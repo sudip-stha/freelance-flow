@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
+import { ClientSearchProps } from "../type/data";
 
-const ClientSearch = () => {
+const ClientSearch = ({ value, onChange }: ClientSearchProps) => {
   return (
     <div className="relative">
       <Image
@@ -13,7 +14,9 @@ const ClientSearch = () => {
       />
       <input
         type="text"
-        placeholder="Search clients"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Search by client company..."
         className="bg-card-bg p-2 pl-10 border rounded-xl font-inter text-primary min-w-100 placeholder:text-[14px]"
       />
     </div>

@@ -1,10 +1,19 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import ClientSearch from "@/features/clients/components/ClientSearch";
 import ClientTableData from "@/features/clients/components/ClientTableData";
 import ClientTableTitle from "@/features/clients/components/ClientTableTitle";
+import { clientTableDetail } from "@/features/clients/data/clients.data";
 import Image from "next/image";
+import { useState } from "react";
 
-const page = () => {
+const Page = () => {
+  const [searchValue, setSearchValue] = useState("");
+  const filterClient = clientTableDetail.clientDetail.filter((data) =>
+    data.company.toLowerCase().includes(searchValue.toLowerCase()),
+  );
+  console.log(filterClient);
+
   return (
     <div className="flex flex-col gap-10 px-8 py-6">
       <span className="font-geist font-medium text-[12px] text-active-text">
@@ -19,13 +28,16 @@ const page = () => {
           Add client
         </Button>
       </div>
-      <ClientSearch />
+      <ClientSearch
+        value={searchValue}
+        onChange={(val) => setSearchValue(val)}
+      />
       <div className="font-inter border-2 border-border rounded-2xl bg-card-bg shadow-md shadow-border">
         <ClientTableTitle />
-        <ClientTableData />
+        <ClientTableData filterClient={filterClient} />
       </div>
     </div>
   );
 };
 
-export default page;
+export default Page;

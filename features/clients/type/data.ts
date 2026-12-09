@@ -1,3 +1,4 @@
+
 export interface ClientDetailType {
   id: number;
   name: string;
@@ -7,4 +8,13 @@ export interface ClientDetailType {
   projectCount: number;
   value: number;
   initials: string;
+}
+
+export interface ClientSearchProps {
+  value: string;
+  onChange: (e: string) => void;
+}
+
+export interface ClientDetailProps {
+  filterClient: ClientDetailType[];
 }
