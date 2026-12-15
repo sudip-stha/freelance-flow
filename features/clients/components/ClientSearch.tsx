@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { ClientSearchProps } from "../type/data";
+import { Input } from "@base-ui/react";
 
 const ClientSearch = ({ value, onChange }: ClientSearchProps) => {
   return (
@@ -12,7 +13,7 @@ const ClientSearch = ({ value, onChange }: ClientSearchProps) => {
         height={15}
         className="absolute left-4 top-3.5"
       />
-      <input
+      <Input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}

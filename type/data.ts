@@ -1,3 +1,5 @@
+import { Control, FieldValues, Path } from "react-hook-form";
+
 export interface NavItems {
   label: string;
   url: string;
@@ -5,7 +7,13 @@ export interface NavItems {
 
 export interface UseButtonActionType {
   buttonAction: string;
-  isModalOpen: boolean;
   setButtonAction: (action: string) => void;
-  setIsModalOpen: (action: boolean) => void;
 }
+
+export type FormInputProps<T extends FieldValues> = {
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  type?: "text" | "email";
+  placeholder: string;
+};
