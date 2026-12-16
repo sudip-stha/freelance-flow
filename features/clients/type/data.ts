@@ -1,6 +1,5 @@
-
 export interface ClientDetailType {
-  id: number;
+  id: string;
   name: string;
   company: string;
   email: string;
@@ -17,4 +16,8 @@ export interface ClientSearchProps {
 
 export interface ClientDetailProps {
   filterClient: ClientDetailType[];
+}
+
+export interface AddClientModalProps {
+  updateClientTable: (data: ClientDetailType) => void;
 }

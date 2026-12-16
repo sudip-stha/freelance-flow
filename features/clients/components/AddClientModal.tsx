@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import FormInput from "@/components/ui/FormInput";
 import Image from "next/image";
 import { useButtonAction } from "@/hooks/useButtonAction";
+import { AddClientModalProps } from "../type/data";
+import { getInitials } from "@/utils/getInitials";
 
-const AddClientModal = () => {
+const AddClientModal = ({ updateClientTable }: AddClientModalProps) => {
   const setButtonAction = useButtonAction((state) => state.setButtonAction);
   const {
     control,
@@ -31,21 +33,31 @@ const AddClientModal = () => {
 
   function onSubmit(data: clientFormData) {
     console.log(data);
-    setButtonAction("")
+    updateClientTable({
+      id: crypto.randomUUID(),
+      name: data.name,
+      company: data.companyName,
+      email: data.contactEmail,
+      status: data.clientStatus,
+      projectCount: 0,
+      value: 0,
+      initials: getInitials(data.name),
+    });
+    setButtonAction("");
   }
   return (
     <div
       className="flex flex-col items-end gap-5 bg-card-bg p-8 rounded-2xl"
       onClick={(e) => e.stopPropagation()}
     >
-      <Image
-        src={"/icons/crossIcon.svg"}
-        alt=""
-        width={17}
-        height={17}
-        className="cursor-pointer"
+      <button
+        type="button"
         onClick={handleCloseModal}
-      />
+        aria-label="close"
+        className="cursor-pointer"
+      >
+        <Image src={"/icons/crossIcon.svg"} alt="" width={17} height={17} />
+      </button>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
         <FormInput
           control={control}
@@ -74,8 +86,8 @@ const AddClientModal = () => {
             Status
           </label>
           <select
-            name="clientStatus"
             id="clientStatus"
+            {...register("clientStatus")}
             className="w-26 border-2 border-border p-1 px-3 focus:border-b-4 rounded-md font-inter font-medium text-sm"
           >
             <option value="Active">Active</option>

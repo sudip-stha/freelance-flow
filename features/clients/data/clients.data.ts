@@ -10,7 +10,7 @@ const tableTitle: string[] = [
 
 const clientDetail: ClientDetailType[] = [
   {
-    id: 1,
+    id: "1",
     name: "Maya Chen",
     company: "Northstar Labs",
     email: "maya@northstarlabs.co",
@@ -20,7 +20,7 @@ const clientDetail: ClientDetailType[] = [
     initials: "MC",
   },
   {
-    id: 2,
+    id: "2",
     name: "Jon Bell",
     company: "Lumen House",
     email: "jon@lumenhouse.com",
@@ -30,7 +30,7 @@ const clientDetail: ClientDetailType[] = [
     initials: "JB",
   },
   {
-    id: 3,
+    id: "3",
     name: "Nia Okafor",
     company: "Field Notes",
     email: "nia@fieldnotes.studio",
@@ -40,7 +40,7 @@ const clientDetail: ClientDetailType[] = [
     initials: "NO",
   },
   {
-    id: 4,
+    id: "4",
     name: "Theo Martin",
     company: "Common Thread",
     email: "theo@commonthread.design",
