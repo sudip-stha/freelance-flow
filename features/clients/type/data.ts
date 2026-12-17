@@ -20,4 +20,5 @@ export interface ClientDetailProps {
 
 export interface AddClientModalProps {
   updateClientTable: (data: ClientDetailType) => void;
+  existingCompanies: string[];
 }

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { clientFormData, clientFormSchema } from "../schemas/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,15 +9,22 @@ import { useButtonAction } from "@/hooks/useButtonAction";
 import { AddClientModalProps } from "../type/data";
 import { getInitials } from "@/utils/getInitials";
 
-const AddClientModal = ({ updateClientTable }: AddClientModalProps) => {
+const AddClientModal = ({
+  updateClientTable,
+  existingCompanies,
+}: AddClientModalProps) => {
   const setButtonAction = useButtonAction((state) => state.setButtonAction);
+  const schema = useMemo(
+    () => clientFormSchema(existingCompanies),
+    [existingCompanies],
+  );
   const {
     control,
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<clientFormData>({
-    resolver: zodResolver(clientFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       // If we don't provide a default value, zod shows its default type error instead of our custom message.
       name: "",

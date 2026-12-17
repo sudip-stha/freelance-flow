@@ -8,7 +8,7 @@ import { clientTableDetail } from "@/features/clients/data/clients.data";
 import { ClientDetailType } from "@/features/clients/type/data";
 import { useButtonAction } from "@/hooks/useButtonAction";
 import Image from "next/image";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 const Page = () => {
   const [searchValue, setSearchValue] = useState("");
@@ -20,6 +20,10 @@ const Page = () => {
 
   const filterClient = clients.filter((data) =>
     data.company.toLowerCase().includes(searchValue.toLowerCase()),
+  );
+  const existingCompanies = useMemo(
+    () => clients.map((data) => data.company),
+    [clients],
   );
 
   function updateClientTable(data: ClientDetailType) {
@@ -40,7 +44,10 @@ const Page = () => {
           className="fixed inset-0 z-60 flex justify-center items-center bg-white/30"
           onClick={handleCloseModal}
         >
-          <AddClientModal updateClientTable={updateClientTable} />
+          <AddClientModal
+            updateClientTable={updateClientTable}
+            existingCompanies={existingCompanies}
+          />
         </div>
       )}
       <span className="font-geist font-medium text-[12px] text-active-text">
