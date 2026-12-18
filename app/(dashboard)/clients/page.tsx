@@ -6,17 +6,15 @@ import ClientTableData from "@/features/clients/components/ClientTableData";
 import ClientTableTitle from "@/features/clients/components/ClientTableTitle";
 import { clientTableDetail } from "@/features/clients/data/clients.data";
 import { ClientDetailType } from "@/features/clients/type/data";
-import { useButtonAction } from "@/hooks/useButtonAction";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 
 const Page = () => {
   const [searchValue, setSearchValue] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [clients, setClients] = useState<ClientDetailType[]>(
     clientTableDetail.clientDetail,
   );
-  const buttonAction = useButtonAction((state) => state.buttonAction);
-  const setButtonAction = useButtonAction((state) => state.setButtonAction);
 
   const filterClient = clients.filter((data) =>
     data.company.toLowerCase().includes(searchValue.toLowerCase()),
@@ -27,19 +25,19 @@ const Page = () => {
   );
 
   function updateClientTable(data: ClientDetailType) {
-    setClients((prev) => [data, ...prev]);
+    setClients((prev) => [...prev, data]);
   }
 
   function handleOpenModal() {
-    setButtonAction("add-client");
+    setIsModalOpen(true);
   }
   function handleCloseModal() {
-    setButtonAction("");
+    setIsModalOpen(false);
   }
 
   return (
     <div className="flex flex-col gap-10 px-8 py-6">
-      {buttonAction === "add-client" && (
+      {isModalOpen && (
         <div
           className="fixed inset-0 z-60 flex justify-center items-center bg-white/30"
           onClick={handleCloseModal}
@@ -47,6 +45,7 @@ const Page = () => {
           <AddClientModal
             updateClientTable={updateClientTable}
             existingCompanies={existingCompanies}
+            setIsModalOpen={setIsModalOpen}
           />
         </div>
       )}

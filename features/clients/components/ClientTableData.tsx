@@ -1,9 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import clientStatus from "@/utils/clientStatus";
 import { ClientDetailProps } from "../type/data";
+import ClientActionMenu from "./ClientActionMenu";
 
 const ClientTableData = ({ filterClient }: ClientDetailProps) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  function handleOpenModal() {
+    setIsModalOpen(true);
+  }
+  function handleCloseModal() {
+    setIsModalOpen(false);
+  }
   return (
     <div className="flex flex-col">
       {filterClient.length > 0 ? (
@@ -42,14 +50,20 @@ const ClientTableData = ({ filterClient }: ClientDetailProps) => {
               <span className="min-w-34 font-semibold text-primary-text text-md">
                 ${data.value}
               </span>
-              <button className="p-5 rounded-xl hover:bg-gray-300/40 cursor-pointer">
-                <Image
-                  src={"/icons/horizontalDotIcon.svg"}
-                  alt=""
-                  width={12}
-                  height={12}
-                />
-              </button>
+              <div>
+                <button
+                  onClick={handleOpenModal}
+                  className="p-5 rounded-xl hover:bg-gray-300/40 cursor-pointer"
+                >
+                  <Image
+                    src={"/icons/horizontalDotIcon.svg"}
+                    alt=""
+                    width={12}
+                    height={12}
+                  />
+                </button>
+                {isModalOpen && <ClientActionMenu />}
+              </div>
             </div>
           );
         })
@@ -64,7 +78,9 @@ const ClientTableData = ({ filterClient }: ClientDetailProps) => {
               className=""
             />
           </span>
-          <span className="font-inter text-md font-semibold text-tertiary-text">No Client Found</span>
+          <span className="font-inter text-md font-semibold text-tertiary-text">
+            No Client Found
+          </span>
         </div>
       )}
     </div>

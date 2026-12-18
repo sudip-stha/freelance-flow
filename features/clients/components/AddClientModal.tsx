@@ -5,15 +5,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import FormInput from "@/components/ui/FormInput";
 import Image from "next/image";
-import { useButtonAction } from "@/hooks/useButtonAction";
 import { AddClientModalProps } from "../type/data";
 import { getInitials } from "@/utils/getInitials";
 
 const AddClientModal = ({
   updateClientTable,
   existingCompanies,
+  setIsModalOpen,
 }: AddClientModalProps) => {
-  const setButtonAction = useButtonAction((state) => state.setButtonAction);
   const schema = useMemo(
     () => clientFormSchema(existingCompanies),
     [existingCompanies],
@@ -35,7 +34,7 @@ const AddClientModal = ({
   });
 
   function handleCloseModal() {
-    setButtonAction("");
+    setIsModalOpen(false);
   }
 
   function onSubmit(data: clientFormData) {
@@ -50,7 +49,7 @@ const AddClientModal = ({
       value: 0,
       initials: getInitials(data.name),
     });
-    setButtonAction("");
+    setIsModalOpen(false);
   }
   return (
     <div
