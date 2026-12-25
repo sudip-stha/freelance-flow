@@ -45,7 +45,7 @@ const Page = () => {
           <AddClientModal
             updateClientTable={updateClientTable}
             existingCompanies={existingCompanies}
-            setIsModalOpen={setIsModalOpen}
+            onOpen={setIsModalOpen}
           />
         </div>
       )}

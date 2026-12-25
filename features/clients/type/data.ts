@@ -21,5 +21,5 @@ export interface ClientDetailProps {
 export interface AddClientModalProps {
   updateClientTable: (data: ClientDetailType) => void;
   existingCompanies: string[];
-  setIsModalOpen: (value: boolean) => void;
+  onOpen: (value: boolean) => void;
 }

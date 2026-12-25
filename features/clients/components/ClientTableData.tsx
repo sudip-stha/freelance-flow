@@ -5,13 +5,12 @@ import { ClientDetailProps } from "../type/data";
 import ClientActionMenu from "./ClientActionMenu";
 
 const ClientTableData = ({ filterClient }: ClientDetailProps) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  function handleOpenModal() {
-    setIsModalOpen(true);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
+  function handleToggleMenu(id: string | null) {
+    setOpenMenuId((prev) => (prev === id ? null : id));
   }
-  function handleCloseModal() {
-    setIsModalOpen(false);
-  }
+
   return (
     <div className="flex flex-col">
       {filterClient.length > 0 ? (
@@ -50,9 +49,9 @@ const ClientTableData = ({ filterClient }: ClientDetailProps) => {
               <span className="min-w-34 font-semibold text-primary-text text-md">
                 ${data.value}
               </span>
-              <div>
+              <div className="relative">
                 <button
-                  onClick={handleOpenModal}
+                  onClick={() => handleToggleMenu(data.id)}
                   className="p-5 rounded-xl hover:bg-gray-300/40 cursor-pointer"
                 >
                   <Image
@@ -62,7 +61,17 @@ const ClientTableData = ({ filterClient }: ClientDetailProps) => {
                     height={12}
                   />
                 </button>
-                {isModalOpen && <ClientActionMenu />}
+                {openMenuId === data.id && (
+                  <>
+                    <div
+                      className="fixed z-60 inset-0"
+                      onClick={() => handleToggleMenu(null)}
+                    ></div>
+                    <div className="absolute -left-16 top-8 z-60">
+                      <ClientActionMenu />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           );

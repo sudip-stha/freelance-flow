@@ -11,7 +11,7 @@ import { getInitials } from "@/utils/getInitials";
 const AddClientModal = ({
   updateClientTable,
   existingCompanies,
-  setIsModalOpen,
+  onOpen,
 }: AddClientModalProps) => {
   const schema = useMemo(
     () => clientFormSchema(existingCompanies),
@@ -34,7 +34,7 @@ const AddClientModal = ({
   });
 
   function handleCloseModal() {
-    setIsModalOpen(false);
+    onOpen(false);
   }
 
   function onSubmit(data: clientFormData) {
@@ -49,7 +49,7 @@ const AddClientModal = ({
       value: 0,
       initials: getInitials(data.name),
     });
-    setIsModalOpen(false);
+    onOpen(false);
   }
   return (
     <div
